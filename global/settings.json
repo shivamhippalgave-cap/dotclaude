@@ -1,0 +1,121 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Edit",
+      "Write",
+      "NotebookEdit",
+      "mcp__claude-in-chrome",
+      "mcp__claude-in-chrome__*",
+      "Bash(ls *)",
+      "Bash(cat *)",
+      "Bash(head *)",
+      "Bash(tail *)",
+      "Bash(grep *)",
+      "Bash(rg *)",
+      "Bash(find *)",
+      "Bash(wc *)",
+      "Bash(sort *)",
+      "Bash(uniq *)",
+      "Bash(diff *)",
+      "Bash(cut *)",
+      "Bash(tr *)",
+      "Bash(sed *)",
+      "Bash(awk *)",
+      "Bash(jq *)",
+      "Bash(echo *)",
+      "Bash(printf *)",
+      "Bash(pwd)",
+      "Bash(which *)",
+      "Bash(file *)",
+      "Bash(stat *)",
+      "Bash(du *)",
+      "Bash(df *)",
+      "Bash(tree *)",
+      "Bash(cp *)",
+      "Bash(mv *)",
+      "Bash(mkdir *)",
+      "Bash(touch *)",
+      "Bash(ln *)",
+      "Bash(chmod *)",
+      "Bash(open *)",
+      "Bash(pbcopy *)",
+      "Bash(pbpaste *)",
+      "Bash(caffeinate *)",
+      "Bash(lsof *)",
+      "Bash(ps *)",
+      "Bash(pgrep *)",
+      "Bash(kill *)",
+      "Bash(pkill *)",
+      "Bash(date *)",
+      "Bash(basename *)",
+      "Bash(dirname *)",
+      "Bash(realpath *)",
+      "Bash(readlink *)",
+      "Bash(shasum *)",
+      "Bash(tar *)",
+      "Bash(unzip *)",
+      "Bash(zip *)",
+      "Bash(column *)",
+      "Bash(uname *)",
+      "Bash(git *)",
+      "Bash(docker *)"
+    ]
+  },
+  "model": "opus",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -S ~/.claude/hooks/safety-guard.py",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "swift-lsp@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {},
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-haiku-4-5": {
+      "effortLevel": "low"
+    },
+    "claude-sonnet-5": {
+      "effortLevel": "high"
+    },
+    "claude-sonnet-5-5": {
+      "effortLevel": "medium"
+    },
+    "claude-sonnet-4-6": {
+      "effortLevel": "medium"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "high"
+    }
+  },
+  "theme": "dark-daltonized",
+  "switchModelsOnFlag": true,
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Anything that stays on this laptop is allowed without asking: reading and editing any local file (including .env and other local secret files used by local apps, as long as their values are not printed in chat or sent off the laptop), copying and moving files, the clipboard",
+      "Running local commands, scripts, builds, tests, dev servers, local Docker containers and local databases (localhost / 127.0.0.1) on this laptop",
+      "Chrome extension actions: screenshots, reading pages, navigating, clicking and typing (the browser tool's own rules still cover submits, purchases and messages)",
+      "git commit, branch, checkout, stash, fetch, pull, and git push of the user's own feature branches without force",
+      "Read-only lookups in Jira, Confluence, GitHub, company docs and other connected services"
+    ],
+    "soft_deny": [
+      "$defaults"
+    ]
+  }
+}
